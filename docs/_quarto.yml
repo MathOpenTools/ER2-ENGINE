@@ -6,8 +6,8 @@ project:
 website:
   title: "ER2-ENGINE"
   description: "Run ER2 inside Quarto documents"
-  site-url: "https://oeistools.github.io/ER2-ENGINE/"
-  repo-url: "https://github.com/oeistools/ER2-ENGINE"
+  site-url: "https://mathopentools.github.io/ER2-ENGINE/"
+  repo-url: "https://github.com/MathOpenTools/ER2-ENGINE"
   repo-actions: [source, issue]
   page-navigation: true
   favicon: assets/logo-mark.png
@@ -27,7 +27,7 @@ website:
         text: How it works
     right:
       - icon: github
-        href: https://github.com/oeistools/ER2-ENGINE
+        href: https://github.com/MathOpenTools/ER2-ENGINE
         aria-label: GitHub
   page-footer:
     center: "MIT licensed. ER2 is MIT licensed by its authors."

@@ -10,8 +10,8 @@ authors:
   - given-names: "Enrique"
     family-names: "Pérez Herrero"
     email: "eph.project1500@gmail.com"
-repository-code: "https://github.com/oeistools/ER2-ENGINE"
-url: "https://github.com/oeistools/ER2-ENGINE"
+repository-code: "https://github.com/MathOpenTools/ER2-ENGINE"
+url: "https://github.com/MathOpenTools/ER2-ENGINE"
 version: 0.3.0
 date-released: "2026-12-09"
 license: MIT
@@ -32,7 +32,7 @@ references:
     authors:
       - given-names: "Enrique"
         family-names: "Pérez Herrero"
-    url: "https://github.com/oeistools/ER2"
+    url: "https://github.com/MathOpenTools/ER2"
     license: MIT
   - type: software
     title: "Quarto"

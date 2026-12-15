@@ -22,10 +22,10 @@ jobs:
           # the examples and the site compute with SymPy (groebner,
           # symbolic matrices), so without it only the tests run.
           - os: ubuntu-latest
-            er2: "er2[sympy] @ git+https://github.com/oeistools/ER2"
+            er2: "er2[sympy] @ git+https://github.com/MathOpenTools/ER2"
             full: true
           - os: ubuntu-latest
-            er2: "er2 @ git+https://github.com/oeistools/ER2"
+            er2: "er2 @ git+https://github.com/MathOpenTools/ER2"
             full: false
     name: test (${{ matrix.os }}, ${{ matrix.er2 }})
 

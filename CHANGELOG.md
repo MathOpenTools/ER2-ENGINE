@@ -6,7 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- The GitHub organization is now MathOpenTools (was oeistools): links, install
+  commands and the documentation site (`mathopentools.github.io`) use the new
+  name. Old GitHub links redirect; old documentation links do not. The
+  extension still installs to `_extensions/oeistools/`, so existing documents
+  keep working.
 
 ## [0.3.0] - 2026-12-09
 

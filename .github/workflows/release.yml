@@ -86,7 +86,7 @@ jobs:
             echo '## Install'
             echo
             echo '```bash'
-            echo "quarto add oeistools/ER2-ENGINE@$tag"
+            echo "quarto add MathOpenTools/ER2-ENGINE@$tag"
             echo '```'
             echo
             echo 'Or download an archive below and unpack it into' \

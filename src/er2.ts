@@ -2,7 +2,7 @@
 /*
  * er2.ts — a Quarto execution engine for ER2.
  *
- * Executes ```{er2} cells with ER2 (https://github.com/oeistools/ER2),
+ * Executes ```{er2} cells with ER2 (https://github.com/MathOpenTools/ER2),
  * in one session per document, so symbols and values defined in one
  * cell are visible in the next.
  *
@@ -267,7 +267,8 @@ function interpreterInLauncher(tail: string): string[] | undefined {
 
 const kMissingPython = (python: string) =>
   `ER2-ENGINE could not start Python ("${python}").\n\n` +
-  `Install ER2 (https://github.com/oeistools/ER2) so that the "er2" command ` +
+  `Install ER2 (https://github.com/MathOpenTools/ER2) ` +
+  `so that the "er2" command ` +
   `is on your PATH, or point the engine at a Python that can ` +
   `"import er2":\n\n` +
   `    ---\n    engine: er2\n    er2:\n` +

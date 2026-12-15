@@ -8,22 +8,22 @@
   </picture>
 </p>
 
-[![Version](https://img.shields.io/github/v/release/oeistools/ER2-ENGINE?label=version)](https://github.com/oeistools/ER2-ENGINE/releases/latest)
-[![CI](https://github.com/oeistools/ER2-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/oeistools/ER2-ENGINE/actions/workflows/test.yml)
+[![Version](https://img.shields.io/github/v/release/MathOpenTools/ER2-ENGINE?label=version)](https://github.com/MathOpenTools/ER2-ENGINE/releases/latest)
+[![CI](https://github.com/MathOpenTools/ER2-ENGINE/actions/workflows/test.yml/badge.svg)](https://github.com/MathOpenTools/ER2-ENGINE/actions/workflows/test.yml)
 [![Quarto](https://img.shields.io/badge/quarto-%E2%89%A5%201.9-2596be)](https://quarto.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-Quarto-blue)](https://oeistools.github.io/ER2-ENGINE/)
-[![ER2 — mathematical Python](https://raw.githubusercontent.com/oeistools/ER2/main/assets/er2-badge.svg)](https://oeistools.github.io/ER2/)
+[![Documentation](https://img.shields.io/badge/docs-Quarto-blue)](https://mathopentools.github.io/ER2-ENGINE/)
+[![ER2 — mathematical Python](https://raw.githubusercontent.com/MathOpenTools/ER2/main/assets/er2-badge.svg)](https://mathopentools.github.io/ER2/)
 
-Run [ER2](https://github.com/oeistools/ER2) code inside
+Run [ER2](https://github.com/MathOpenTools/ER2) code inside
 [Quarto](https://quarto.org) documents as ` ```{er2} ` cells, and have it
 highlighted as ER2.
 
-**[Documentation →](https://oeistools.github.io/ER2-ENGINE/)**
+**[Documentation →](https://mathopentools.github.io/ER2-ENGINE/)**
 
 This repository is the sibling of
-[PARI-GP-ENGINE](https://github.com/oeistools/PARI-GP-ENGINE): the same kind
-of extension, the same layout, for a different language. It provides:
+[PARI-GP-ENGINE](https://github.com/MathOpenTools/PARI-GP-ENGINE): the same
+kind of extension, the same layout, for a different language. It provides:
 
 | Part | What it is |
 | --- | --- |
@@ -46,7 +46,7 @@ factor(x^2 - 1), phi(2^61 - 1), 1/3
 | **Quarto** | 1.9 or newer |
 | **ER2** | installed, with the `er2` command on `PATH` (or named explicitly) |
 | **Platforms** | Linux and macOS, both in CI. Not Windows: ER2 needs `cypari2`, which has no Windows build (use WSL) |
-| **Install** | `quarto add oeistools/ER2-ENGINE` |
+| **Install** | `quarto add MathOpenTools/ER2-ENGINE` |
 | **Licence** | MIT |
 
 **Status: 0.3.0** (2026-12-09), for ER2 0.11; what changed is in
@@ -98,7 +98,7 @@ but nothing tests them; Python
 ## Installing
 
 ```bash
-quarto add oeistools/ER2-ENGINE
+quarto add MathOpenTools/ER2-ENGINE
 ```
 
 Or clone the repository and run the installer, which checks the
@@ -243,7 +243,7 @@ installs the working tree instead.
 ## License
 
 (c) Enrique Pérez Herrero. MIT, see [LICENSE](LICENSE). `er2.xml` comes from
-[ER2](https://github.com/oeistools/ER2) (`examples/er2.xml`), also MIT.
+[ER2](https://github.com/MathOpenTools/ER2) (`examples/er2.xml`), also MIT.
 
 The extension runs ER2 as an external program, in whatever Python ER2 is
 installed in, and neither includes nor links against it or its

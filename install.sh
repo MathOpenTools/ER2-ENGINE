@@ -10,10 +10,10 @@
 # The extension can also be installed directly, without cloning this
 # repo:
 #
-#   quarto add oeistools/ER2-ENGINE
+#   quarto add MathOpenTools/ER2-ENGINE
 set -uo pipefail
 
-REPO="oeistools/ER2-ENGINE"
+REPO="MathOpenTools/ER2-ENGINE"
 QUARTO_MIN="1.9.0"
 
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
@@ -78,7 +78,7 @@ check_er2() {
   fi
   local v; v="$("$py" -c 'import er2; print(er2.__version__)' 2>/dev/null)"
   if [ -z "$v" ]; then
-    bad "$py cannot import er2 — install ER2 (https://github.com/oeistools/ER2):"
+    bad "$py cannot import er2 — install ER2 (https://github.com/MathOpenTools/ER2):"
     echo "        uv tool install er2"
     echo
     echo "        If ER2 is installed in another environment, put"

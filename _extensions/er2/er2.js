@@ -158,7 +158,7 @@ function interpreterInLauncher(tail) {
 }
 var kMissingPython = (python) => `ER2-ENGINE could not start Python ("${python}").
 
-Install ER2 (https://github.com/oeistools/ER2) so that the "er2" command is on your PATH, or point the engine at a Python that can "import er2":
+Install ER2 (https://github.com/MathOpenTools/ER2) so that the "er2" command is on your PATH, or point the engine at a Python that can "import er2":
 
     ---
     engine: er2

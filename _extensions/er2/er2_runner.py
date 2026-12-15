@@ -55,7 +55,7 @@ warnings.filterwarnings(
 
 MISSING_ER2 = (
     "ER2-ENGINE: this Python ({python}) cannot import er2.\n\n"
-    "Install ER2 (https://github.com/oeistools/ER2), or point the engine "
+    "Install ER2 (https://github.com/MathOpenTools/ER2), or point the engine "
     "at a Python that has it:\n\n"
     "    ---\n    engine: er2\n    er2:\n      python: /path/to/python\n"
     "    ---\n"

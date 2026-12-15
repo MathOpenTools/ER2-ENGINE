@@ -3,13 +3,13 @@
 What this project sets out to do, how, and what it deliberately does not do.
 The point of this file is that a decision made once should not have to be
 re-argued. It follows the shape of
-[PARI-GP-ENGINE](https://github.com/oeistools/PARI-GP-ENGINE)'s `PLAN.md`,
+[PARI-GP-ENGINE](https://github.com/MathOpenTools/PARI-GP-ENGINE)'s `PLAN.md`,
 because this repository is that project's sibling: the same kind of
 extension, the same layout, the same tests, for a different language.
 
 ## Goal
 
-Make [ER2](https://github.com/oeistools/ER2) a first-class language in
+Make [ER2](https://github.com/MathOpenTools/ER2) a first-class language in
 Quarto: ` ```{er2} ` cells that execute, correct ER2 highlighting, and an
 install that is one command.
 

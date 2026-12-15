@@ -14,7 +14,7 @@
 # beside the engine; an archive that dropped either would still install.
 set -uo pipefail
 
-REPO_SLUG="${REPO_SLUG:-oeistools/ER2-ENGINE}"
+REPO_SLUG="${REPO_SLUG:-MathOpenTools/ER2-ENGINE}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 PASS=0; FAIL=0
 

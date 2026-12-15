@@ -28,7 +28,7 @@ bridge, `cypari2`, has no Windows build. Run Quarto and ER2 inside
 In the directory of your document or project:
 
 ```bash
-quarto add oeistools/ER2-ENGINE
+quarto add MathOpenTools/ER2-ENGINE
 ```
 
 Or clone the repository and run `./install.sh`, which checks the
