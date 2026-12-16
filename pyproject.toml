@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # The Python in this repository is the runner the engine starts,
 # _extensions/er2/er2_runner.py, and tools/make_logo.py. This file
 # exists to configure ruff for them; nothing here is a package.

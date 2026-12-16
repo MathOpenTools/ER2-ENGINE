@@ -1,4 +1,6 @@
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # ER2-ENGINE — a Quarto execution engine and syntax highlighter for ER2
 #
 # Common targets:
@@ -73,6 +75,7 @@ lint: ## Lint the runner, the tools, the TypeScript and every line's width
 	$(RUFF) format --check $(RUNNER) tools/
 	$(DENO) fmt --check --line-width 79 $(SOURCE)
 	$(PYTHON) tools/check_widths.py $(WIDTHS)
+	uvx reuse lint -q
 
 format: ## Reformat the runner, the tools and the TypeScript
 	$(RUFF) format $(RUNNER) tools/

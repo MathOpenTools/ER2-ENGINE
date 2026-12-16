@@ -1,4 +1,6 @@
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 title: ER2
 author: Enrique Pérez Herrero
 version: 0.3.0

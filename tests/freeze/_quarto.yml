@@ -1,4 +1,6 @@
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # A project of its own, because Quarto honours `freeze` only in a render
 # of a whole project: rendering one file always executes it.
 # `_extensions` is a symlink to the repository's, as in docs/, since a

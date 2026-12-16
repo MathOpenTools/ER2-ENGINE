@@ -1,4 +1,6 @@
-// (c) ER2-ENGINE 2026
+// SPDX-License-Identifier: MIT
+// Organization: MathOpenTools
+// Copyright (c) 2026 Enrique Pérez Herrero
 /*
  * er2.ts — a Quarto execution engine for ER2.
  *

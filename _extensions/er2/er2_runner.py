@@ -1,4 +1,6 @@
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 """Execute the ER2 cells of one Quarto document (the ER2-ENGINE runner).
 
 The engine (``er2.js``) starts this script once per document with a

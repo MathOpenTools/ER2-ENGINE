@@ -1,4 +1,6 @@
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 name: test
 
 on:
@@ -81,6 +83,11 @@ jobs:
           python3 tools/check_widths.py --skip '(^|/)er2\.(js|xml)$'
           deno="$(dirname "$(readlink -f "$(command -v quarto)")")"
           "$deno"/tools/*/deno fmt --check --line-width 79 src/er2.ts
+
+      # REUSE 3.3: every file has its licence and copyright.
+      - name: Check REUSE compliance
+        if: runner.os == 'Linux'
+        run: uvx reuse lint
 
       - name: Build the engine from source
         run: make build

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # Install ER2-ENGINE into the current Quarto project, after checking
 # that everything it needs is present.
 #

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
+# REUSE 3.3: licence of the files that cannot carry a header, and of the
+# generated ones (er2.js from src/, er2.xml, the logos from tools/).
+version = 1
+
+[[annotations]]
+path = [
+    "**.md",
+    "**.qmd",
+    "**.json",
+    "**.png",
+    "**.svg",
+    "CITATION.cff",
+    "VERSION",
+    "_extensions/er2/er2.js",
+    "_extensions/er2/er2.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "2026 Enrique Pérez Herrero",
+    "2026 MathOpenTools",
+]
+SPDX-License-Identifier = "MIT"

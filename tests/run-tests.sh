@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 # The expected markers contain literal backticks ({er2} code spans), so
 # they are single-quoted on purpose.
 # shellcheck disable=SC2016

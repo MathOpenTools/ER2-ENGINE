@@ -1,4 +1,6 @@
-# (c) ER2-ENGINE 2026
+# SPDX-License-Identifier: MIT
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
 """Generate the ER2-ENGINE logo, logo-dark and logo-mark in assets/.
 
     uvx --with cairosvg python tools/make_logo.py
