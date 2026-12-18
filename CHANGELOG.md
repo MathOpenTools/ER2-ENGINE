@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- RStudio addin `er2addin` (`tools/rstudio/er2addin`): *Addins → Insert ER2
+  chunk* writes an `{er2}` chunk at the cursor. README and *Get started*
+  explain how to install it, give it a shortcut, and add an `er2` snippet.
+
 ### Changed
 
 - REUSE 3.3: SPDX headers (MIT; MathOpenTools as organization, Enrique

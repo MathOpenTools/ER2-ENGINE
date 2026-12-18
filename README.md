@@ -109,6 +109,40 @@ prerequisites first and tells you exactly what is missing:
 ./install.sh --check    # report only, install nothing
 ```
 
+### RStudio (optional)
+
+RStudio's *Insert chunk* button has a fixed list of languages, so `{er2}`
+is not in it. Two ways to get an ER2 chunk in RStudio:
+
+1. **The addin.** Install the small R package in `tools/rstudio/er2addin`,
+   from R:
+
+   ```r
+   install.packages("remotes")  # if you do not have it
+   remotes::install_github(
+     "MathOpenTools/ER2-ENGINE",
+     subdir = "tools/rstudio/er2addin"
+   )
+   ```
+
+   or, from a clone of this repository,
+   `R CMD INSTALL tools/rstudio/er2addin`. Restart RStudio: the chunk is in
+   *Addins → Insert ER2 chunk*. To give it a shortcut, open *Tools → Modify
+   Keyboard Shortcuts*, search for "ER2" and press the keys (for example
+   Ctrl+Alt+Shift+I, next to Ctrl+Alt+I for an R chunk).
+
+2. **A snippet.** Open *Tools → Edit Code Snippets → Markdown*, add these
+   lines at the end (the indented lines start with a tab) and save:
+
+   ````text
+   snippet er2
+   	```{er2}
+   	${0}
+   	```
+   ````
+
+   In a `.qmd` file, type `er2` and press Shift+Tab.
+
 ## Using it
 
 Set `engine: er2` in the front matter, then write ` ```{er2} ` cells. Every

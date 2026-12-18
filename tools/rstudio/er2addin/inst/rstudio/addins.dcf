@@ -1,0 +1,4 @@
+Name: Insert ER2 chunk
+Description: Inserts a ```{er2} code chunk (ER2 Quarto engine) at the cursor.
+Binding: insert_er2_chunk
+Interactive: false

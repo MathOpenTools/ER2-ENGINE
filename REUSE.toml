@@ -16,6 +16,11 @@ path = [
     "VERSION",
     "_extensions/er2/er2.js",
     "_extensions/er2/er2.xml",
+    "tools/rstudio/er2addin/DESCRIPTION",
+    "tools/rstudio/er2addin/NAMESPACE",
+    "tools/rstudio/er2addin/LICENSE",
+    "tools/rstudio/er2addin/man/*.Rd",
+    "tools/rstudio/er2addin/inst/rstudio/addins.dcf",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
