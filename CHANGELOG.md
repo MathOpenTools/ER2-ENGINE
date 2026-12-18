@@ -11,6 +11,12 @@ All notable changes to this project are documented here. The format follows
 - RStudio addin `er2addin` (`tools/rstudio/er2addin`): *Addins → Insert ER2
   chunk* writes an `{er2}` chunk at the cursor. README and *Get started*
   explain how to install it, give it a shortcut, and add an `er2` snippet.
+- *Get started* and README: where Quarto looks for the engine (no global
+  extensions; the document's folder or its Quarto project), the symptom
+  when it is not found, how to install once for a tree of folders, and the
+  full set-up of ER2's Jupyter route to use ER2 in any folder, from the
+  terminal and from RStudio (`QUARTO_PYTHON` in `~/.profile` and
+  `~/.Renviron`).
 
 ### Changed
 

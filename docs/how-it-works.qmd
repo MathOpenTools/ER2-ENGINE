@@ -47,6 +47,7 @@ gp: as an external program, in batch.
 | Kernel daemon | yes | no |
 | Editor Python tooling in cells | yes | no |
 | Mix with other Python cells | yes | no — one engine per document |
+| Works in any folder | yes, once `QUARTO_PYTHON` is set | where Quarto finds the extension |
 
 ## Highlighting
 

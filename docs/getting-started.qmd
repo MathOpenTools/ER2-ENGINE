@@ -35,6 +35,45 @@ Or clone the repository and run `./install.sh`, which checks the
 prerequisites first and says exactly what is missing (`./install.sh --check`
 only reports).
 
+## Where Quarto looks for the engine
+
+Quarto has no global extensions: an extension is found only in the
+`_extensions/` folder **next to the document**, or in the `_extensions/`
+folder of the **Quarto project** the document belongs to (the nearest
+folder above it with a `_quarto.yml`). A parent folder without
+`_quarto.yml` does not count, and there is no setting or environment
+variable to add other folders.
+
+If Quarto does not find the engine, it does not say so: it falls back to
+Jupyter, and the render stops with
+
+```text
+Starting python3 kernel...
+Jupyter is not available in this Python installation.
+```
+
+even though the document says `engine: er2`. There are two fixes:
+
+- **One folder**: run `quarto add MathOpenTools/ER2-ENGINE` in the
+  document's folder.
+- **A whole tree of folders, installed once**: make its top folder a Quarto
+  project and install the extension there. Every `.qmd` below it, in any
+  subfolder, then finds the engine:
+
+  ```bash
+  cd my-maths                      # the top folder
+  printf 'project:\n  type: default\n' > _quarto.yml
+  quarto add MathOpenTools/ER2-ENGINE
+  ```
+
+  Render the documents one by one (`quarto render file.qmd`, or *Render* in
+  RStudio): `quarto render` with no file renders every document of the
+  project. Folders below that have their own `_quarto.yml` are separate
+  projects and need their own copy.
+
+To use ER2 in **any folder with nothing to install per folder**, use ER2's
+Jupyter route instead (below).
+
 ## Your first document
 
 ````markdown
@@ -63,34 +102,43 @@ That cell, run here:
 RStudio's *Insert chunk* button has a fixed list of languages, so `{er2}`
 is not in it. Two ways to get an ER2 chunk in RStudio:
 
-1. **The addin.** Install the small R package in `tools/rstudio/er2addin`,
-   from R:
+### The addin
 
-   ```r
-   install.packages("remotes")  # if you do not have it
-   remotes::install_github(
-     "MathOpenTools/ER2-ENGINE",
-     subdir = "tools/rstudio/er2addin"
-   )
-   ```
+Install the small R package in `tools/rstudio/er2addin`, from R:
 
-   or, from a clone of this repository,
-   `R CMD INSTALL tools/rstudio/er2addin`. Restart RStudio: the chunk is in
-   *Addins → Insert ER2 chunk*. To give it a shortcut, open *Tools → Modify
-   Keyboard Shortcuts*, search for "ER2" and press the keys (for example
-   Ctrl+Alt+Shift+I, next to Ctrl+Alt+I for an R chunk).
+```r
+install.packages("remotes")  # if you do not have it
+remotes::install_github(
+  "MathOpenTools/ER2-ENGINE",
+  subdir = "tools/rstudio/er2addin"
+)
+```
 
-2. **A snippet.** Open *Tools → Edit Code Snippets → Markdown*, add these
-   lines at the end (the indented lines start with a tab) and save:
+or, from a clone of this repository,
+`R CMD INSTALL tools/rstudio/er2addin`. Restart RStudio: the chunk is in
+*Addins → Insert ER2 chunk*. To give it a shortcut, open *Tools → Modify
+Keyboard Shortcuts*, search for "ER2" and press the keys (for example
+Ctrl+Alt+Shift+I, next to Ctrl+Alt+I for an R chunk).
 
-   ````text
-   snippet er2
-   	```{er2}
-   	${0}
-   	```
-   ````
+### A snippet
 
-   In a `.qmd` file, type `er2` and press Shift+Tab.
+Open *Tools → Edit Code Snippets → Markdown*, add these lines at the end
+(the indented lines start with a tab) and save:
+
+````text
+snippet er2
+	```{{er2}}
+	${0}
+	```
+````
+
+In a `.qmd` file, type `er2` and press Shift+Tab.
+
+RStudio renders with Quarto, so *Render* works wherever the command line
+does: with this engine where Quarto finds the extension (see *Where Quarto
+looks for the engine*), and with `jupyter: er2` in any folder once
+`QUARTO_PYTHON` is in `~/.Renviron`. Running a single chunk (Ctrl+Enter)
+is RStudio's own and does not go through Quarto: use *Render*.
 
 ## How the engine finds ER2
 
@@ -106,10 +154,58 @@ in order:
 
 If that Python cannot `import er2`, the render stops and says how to fix it.
 
-## ER2's own route: Jupyter
+## ER2's own route: Jupyter, in any folder
 
 ER2 also runs in Quarto through its Jupyter kernel (`jupyter: er2`, with
 ` ```{python} ` cells). Use that route when you want your editor's Python
-tooling inside cells, or need to mix languages; use this engine when you
-want the source to say ` ```{er2} ` and no Jupyter at all. See
+tooling inside cells, need to mix languages, or want ER2 **in any folder
+without copying the extension**: the kernel is installed once for your
+user, and Quarto finds it from everywhere. Use this engine when you want
+the source to say ` ```{er2} ` and no Jupyter at all. See
 [How it works](how-it-works.qmd).
+
+Setting it up, once:
+
+1. Install ER2's kernel for your user:
+
+   ```bash
+   er2 kernel install --user
+   ```
+
+2. Give Quarto a Python with Jupyter. Quarto runs Jupyter documents with
+   the Python in `QUARTO_PYTHON` (or `python3`), which needs the `jupyter`
+   packages. A separate environment keeps them out of the system Python
+   and out of ER2's:
+
+   ```bash
+   uv venv ~/.local/share/quarto-jupyter
+   uv pip install --python ~/.local/share/quarto-jupyter/bin/python jupyter
+   ```
+
+3. Tell Quarto to use it, in the terminal (`~/.profile`, then log in
+   again) and in RStudio (`~/.Renviron`, then restart RStudio):
+
+   ```bash
+   echo 'export QUARTO_PYTHON="$HOME/.local/share/quarto-jupyter/bin/python"' >> ~/.profile
+   echo 'QUARTO_PYTHON=${HOME}/.local/share/quarto-jupyter/bin/python' >> ~/.Renviron
+   ```
+
+4. Check it: `quarto check jupyter` lists `er2` among the kernels.
+
+Then a document in any folder runs ER2:
+
+````markdown
+---
+title: "Anywhere"
+jupyter: er2
+---
+
+```{python}
+sym x
+expand((x + 1)^3)
+```
+````
+
+Without step 2, a `jupyter:` document stops with "Jupyter is not
+available in this Python installation", the same message as when the
+engine is not found.

@@ -109,6 +109,18 @@ prerequisites first and tells you exactly what is missing:
 ./install.sh --check    # report only, install nothing
 ```
 
+### Where Quarto looks for the engine
+
+Quarto has no global extensions: it finds this one only in `_extensions/`
+next to the document, or in the `_extensions/` of the Quarto project the
+document belongs to (the nearest folder above with a `_quarto.yml`). If it
+does not find it, it falls back to Jupyter and stops with "Jupyter is not
+available in this Python installation". To install once for a whole tree
+of folders, put a `_quarto.yml` (`project: type: default`) in its top
+folder and run `quarto add` there. To use ER2 in any folder with nothing
+per folder, use ER2's Jupyter route (`jupyter: er2`); both are explained in
+[Get started](https://mathopentools.github.io/ER2-ENGINE/getting-started.html).
+
 ### RStudio (optional)
 
 RStudio's *Insert chunk* button has a fixed list of languages, so `{er2}`
@@ -142,6 +154,12 @@ is not in it. Two ways to get an ER2 chunk in RStudio:
    ````
 
    In a `.qmd` file, type `er2` and press Shift+Tab.
+
+RStudio renders with Quarto, so *Render* works wherever the command line
+does: with this engine where Quarto finds the extension (see *Where Quarto
+looks for the engine*), and with `jupyter: er2` in any folder once
+`QUARTO_PYTHON` is in `~/.Renviron`. Running a single chunk (Ctrl+Enter)
+is RStudio's own and does not go through Quarto: use *Render*.
 
 ## Using it
 
