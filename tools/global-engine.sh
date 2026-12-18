@@ -63,7 +63,7 @@ write_hook() {
   cp "$0" "$STORE/global-engine.sh"
   chmod 755 "$STORE/global-engine.sh"
   {
-    echo "// Quarto engines in any folder (global-engine.sh, ER2-ENGINE)"
+    echo "// Quarto engines in any folder (global-engine.sh, MathOpenTools)"
     echo "DPkg::Post-Invoke { \"[ -x $STORE/global-engine.sh ] &&" \
       "$STORE/global-engine.sh restore >/dev/null 2>&1 || true\"; };"
   } >"$HOOK"
