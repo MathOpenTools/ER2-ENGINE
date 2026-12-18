@@ -25,6 +25,11 @@ where each output is ``{"type": "stream", "name": "stdout", "text":
 "traceback"}`` -- the shape of a notebook's outputs, because that is
 what an ER2 user expects a cell to produce.
 
+With ``--serve`` there is no job up front: the session stays open and
+reads one job per stdin line, answering one result per line, so the
+state carries from job to job.  The RStudio knitr engine
+(``tools/rstudio/er2addin``) uses it to run one chunk at a time.
+
 Only stdlib and ``er2`` are used.  The job's JSON is the whole protocol:
 there are no sentinels to parse, and user ``print`` cannot reach the
 real stdout, which is saved before any cell runs and written to once.
@@ -72,7 +77,9 @@ def main():
     # their own streams.  Keep a private copy of the descriptor so that
     # C code writing to fd 1 (PARI, NumPy) cannot corrupt the result.
     result_fd = os.dup(1)
-    job = json.load(sys.stdin)
+    # --serve: no job up front; jobs arrive one per line (serve_jobs).
+    serve = sys.argv[1:] == ["--serve"]
+    job = {} if serve else json.load(sys.stdin)
     try:
         import er2
         from er2 import prelude, session
@@ -105,16 +112,44 @@ def main():
             )
             return 1
 
+    if serve:
+        return serve_jobs(runner, result_fd, er2.__version__)
+    items = run_items(runner, job["items"])
+    _write(result_fd, {"er2": er2.__version__, "items": items})
+    return 0
+
+
+def run_items(runner, job_items, first=1):
+    """Run the cells and inline expressions of a job, in order."""
     items = []
-    for index, item in enumerate(job["items"]):
+    for index, item in enumerate(job_items, first):
         if item["kind"] == "inline":
             items.append(runner.run_inline(item["code"]))
         else:
-            name = f"<cell {index + 1}>"
+            name = f"<cell {index}>"
             items.append(
                 runner.run_cell(item["code"], name, item.get("figures"))
             )
-    _write(result_fd, {"er2": er2.__version__, "items": items})
+    return items
+
+
+def serve_jobs(runner, result_fd, version):
+    """Keep one session: a job per stdin line, a result per line.
+
+    This is the mode of the RStudio knitr engine (er2addin), which runs
+    one chunk at a time and needs the state of the chunks run before.
+    """
+    count = 0
+    with os.fdopen(result_fd, "w", encoding="utf-8") as out:
+        for line in sys.stdin:
+            if not line.strip():
+                continue
+            job = json.loads(line)
+            items = run_items(runner, job["items"], count + 1)
+            count += len(items)
+            json.dump({"er2": version, "items": items}, out)
+            out.write("\n")
+            out.flush()
     return 0
 
 

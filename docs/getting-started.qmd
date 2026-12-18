@@ -34,7 +34,9 @@ curl -fsSL https://raw.githubusercontent.com/MathOpenTools/ER2-ENGINE/main/insta
 
 From a clone, `./install.sh --global` does the same. Then `engine: er2`
 works in any `.qmd`, from the terminal, RStudio, Positron or VS Code, and
-keeps working after Quarto upgrades.
+keeps working after Quarto upgrades. If R is installed, it also sets up
+RStudio, so that *Run* and *Run All* on `{er2}` chunks work (see
+*RStudio* below).
 
 **Into one project**, to carry the engine with it (for a project you
 share), in the directory of your document or project:
@@ -128,31 +130,55 @@ That cell, run here:
 
 ## RStudio
 
-RStudio's *Insert chunk* button has a fixed list of languages, so `{er2}`
-is not in it. Two ways to get an ER2 chunk in RStudio:
+RStudio does two different things with a `.qmd`:
 
-### The addin
+- **Render** (Ctrl+Shift+K) runs Quarto, so it works wherever the command
+  line does: with this engine where Quarto finds it (see *Where Quarto
+  looks for the engine*), and with `jupyter: er2` in any folder once
+  `QUARTO_PYTHON` is in `~/.Renviron`.
+- **Run** (the ▶ of a chunk, Ctrl+Enter) and **Run All** (Ctrl+Alt+R) do
+  not use Quarto: RStudio runs the chunk itself, through knitr. Without
+  an `er2` knitr engine it starts a new `er2` process for every chunk, so
+  a name defined in one chunk is gone in the next (`NameError: name 'K'
+  is not defined`).
 
-Install the small R package in `tools/rstudio/er2addin`, from R:
+The R package in `tools/rstudio/er2addin` fixes the second: its knitr
+engine runs every `{er2}` chunk in **one ER2 session** (the engine's own
+runner, kept open), so Run and Run All keep the state from chunk to chunk,
+show ER2's tracebacks and show Matplotlib figures under the chunk. It also
+adds *Addins → Insert ER2 chunk*, because RStudio's *Insert chunk* button
+has a fixed list of languages.
 
-```r
-install.packages("remotes")  # if you do not have it
-remotes::install_github(
-  "MathOpenTools/ER2-ENGINE",
-  subdir = "tools/rstudio/er2addin"
-)
+`install.sh --global` sets it all up when R is installed; on its own:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MathOpenTools/ER2-ENGINE/main/install.sh | bash -s -- --rstudio
 ```
 
-or, from a clone of this repository,
-`R CMD INSTALL tools/rstudio/er2addin`. Restart RStudio: the chunk is in
-*Addins → Insert ER2 chunk*. To give it a shortcut, open *Tools → Modify
-Keyboard Shortcuts*, search for "ER2" and press the keys (for example
-Ctrl+Alt+Shift+I, next to Ctrl+Alt+I for an R chunk).
+(`./install.sh --rstudio` from a clone). It installs the package and the
+R packages it needs into your R library, and adds to `~/.Rprofile` the
+hook that registers the engine whenever knitr loads:
 
-### A snippet
+```r
+setHook(packageEvent("knitr", "onLoad"), function(...) {
+  if (requireNamespace("er2addin", quietly = TRUE)) {
+    er2addin::register_er2_engine()
+  }
+})
+```
 
-Open *Tools → Edit Code Snippets → Markdown*, add these lines at the end
-(the indented lines start with a tab) and save:
+Then restart RStudio. The session starts in the working directory at the
+first chunk and lasts as long as the R session: `er2addin::er2_restart()`
+(or *Session → Restart R*) gives an empty one; interrupting a chunk
+(Esc) restarts it too. It uses the same Python as the engine: the option
+`er2.python`, else `ER2_PYTHON`, else the Python of the `er2` command
+(also in `~/.local/bin` when RStudio's `PATH` lacks it).
+
+To give the addin a shortcut, open *Tools → Modify Keyboard Shortcuts*,
+search for "ER2" and press the keys (for example Ctrl+Alt+Shift+I, next
+to Ctrl+Alt+I for an R chunk). Or use a snippet: open *Tools → Edit Code
+Snippets → Markdown*, add these lines at the end (the indented lines start
+with a tab) and save, then type `er2` in a `.qmd` and press Shift+Tab:
 
 ````text
 snippet er2
@@ -160,14 +186,6 @@ snippet er2
 	${0}
 	```
 ````
-
-In a `.qmd` file, type `er2` and press Shift+Tab.
-
-RStudio renders with Quarto, so *Render* works wherever the command line
-does: with this engine where Quarto finds the extension (see *Where Quarto
-looks for the engine*), and with `jupyter: er2` in any folder once
-`QUARTO_PYTHON` is in `~/.Renviron`. Running a single chunk (Ctrl+Enter)
-is RStudio's own and does not go through Quarto: use *Render*.
 
 ## How the engine finds ER2
 

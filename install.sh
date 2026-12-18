@@ -7,7 +7,9 @@
 #
 #   ./install.sh            check the prerequisites, then install
 #   ./install.sh --global   check, then install for every document in
-#                           any folder (asks for the sudo password once)
+#                           any folder (asks for the sudo password),
+#                           and, if R is installed, for RStudio too
+#   ./install.sh --rstudio  only the RStudio part of --global (below)
 #   ./install.sh --check    only report what is present or missing
 #   ./install.sh --no-check install without checking first
 #
@@ -179,6 +181,71 @@ install_global() {
   fi
 }
 
+# RStudio runs a chunk (Run, Run All) without Quarto, through knitr.
+# The er2addin R package (tools/rstudio/er2addin) gives it an er2
+# engine with one ER2 session, so state carries from chunk to chunk,
+# and the "Insert ER2 chunk" addin; a hook in ~/.Rprofile registers
+# the engine whenever knitr loads.
+RPROFILE_BEGIN="# >>> er2addin (ER2-ENGINE install.sh) >>>"
+install_rstudio() {
+  if ! command -v Rscript >/dev/null 2>&1; then
+    warn "R is not installed: nothing to set up for RStudio"
+    return 0
+  fi
+  local here pkg rtmp lib profile
+  here=$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd)
+  pkg="$here/tools/rstudio/er2addin"
+  rtmp=$(mktemp -d)
+  if [ ! -f "$pkg/DESCRIPTION" ]; then
+    curl -fsSL "https://codeload.github.com/$REPO/tar.gz/main" |
+      tar -xz -C "$rtmp" --strip-components=3 \
+        "${REPO#*/}-main/tools/rstudio/er2addin" || {
+      bad "could not download the RStudio package"
+      rm -rf "${rtmp:?}"
+      return 1
+    }
+    pkg="$rtmp/er2addin"
+  fi
+  echo "Installing the RStudio package (er2 chunks, Run and Run All) ..."
+  # shellcheck disable=SC2016  # R code, not shell
+  lib=$(Rscript -e 'l <- Sys.getenv("R_LIBS_USER")
+    dir.create(l, recursive = TRUE, showWarnings = FALSE)
+    need <- c("jsonlite", "processx", "rstudioapi", "knitr")
+    need <- need[!vapply(need, requireNamespace, NA, quietly = TRUE)]
+    if (length(need)) install.packages(need, lib = l,
+      repos = "https://cloud.r-project.org", quiet = TRUE)
+    cat(l)' 2>/dev/null)
+  if [ -z "$lib" ] || ! R CMD INSTALL -l "$lib" "$pkg" >/dev/null 2>&1; then
+    bad "could not install the R package er2addin"
+    rm -rf "${rtmp:?}"
+    return 1
+  fi
+  rm -rf "${rtmp:?}"
+  profile="$HOME/.Rprofile"
+  if ! grep -qF "$RPROFILE_BEGIN" "$profile" 2>/dev/null; then
+    cat >>"$profile" <<EOT
+
+$RPROFILE_BEGIN
+# er2 chunks run in one ER2 session in RStudio (Run, Run All) and knitr
+setHook(packageEvent("knitr", "onLoad"), function(...) {
+  if (requireNamespace("er2addin", quietly = TRUE)) {
+    er2addin::register_er2_engine()
+  }
+})
+# <<< er2addin <<<
+EOT
+  fi
+  # shellcheck disable=SC2016  # R code, not shell
+  if [ "$(Rscript -e 'invisible(loadNamespace("knitr"))
+      cat(is.function(knitr::knit_engines$get("er2")))' 2>/dev/null)" = TRUE ]
+  then
+    ok "RStudio: er2 chunks run with Run and Run All (restart RStudio)"
+  else
+    bad "RStudio: the er2 knitr engine is not registered"
+    return 1
+  fi
+}
+
 echo "ER2-ENGINE — checking prerequisites"
 echo
 check_quarto
@@ -199,7 +266,12 @@ fi
 
 if [ "${1:-}" = "--global" ]; then
   install_global
-  exit 0
+  install_rstudio
+  exit
+fi
+if [ "${1:-}" = "--rstudio" ]; then
+  install_rstudio
+  exit
 fi
 
 echo "Installing $REPO into $(pwd) ..."

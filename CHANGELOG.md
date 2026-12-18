@@ -8,6 +8,18 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A knitr engine for `{er2}` chunks in the RStudio package `er2addin`
+  (0.2.0): *Run* and *Run All* in RStudio run every chunk in one ER2
+  session, the runner's new `--serve` mode, so state carries from chunk
+  to chunk (before, each chunk ran in a new `er2` process and lost the
+  names of the earlier ones); errors show ER2's traceback and figures
+  appear under the chunk. It also works when knitr renders R Markdown.
+  `er2addin::er2_restart()` starts a new session.
+- `install.sh --global` also sets up RStudio when R is installed:
+  installs `er2addin` and the R packages it needs, and registers the
+  engine with a hook in `~/.Rprofile`; `install.sh --rstudio` does only
+  that. `make lint` checks that the package's copy of the runner is the
+  engine's.
 - RStudio addin `er2addin` (`tools/rstudio/er2addin`): *Addins → Insert ER2
   chunk* writes an `{er2}` chunk at the cursor. README and *Get started*
   explain how to install it, give it a shortcut, and add an `er2` snippet.

@@ -76,6 +76,8 @@ lint: ## Lint the runner, the tools, the TypeScript and every line's width
 	$(DENO) fmt --check --line-width 79 $(SOURCE)
 	$(PYTHON) tools/check_widths.py $(WIDTHS)
 	uvx reuse lint -q
+	@# the RStudio addin ships its own copy of the runner
+	cmp $(RUNNER) tools/rstudio/er2addin/inst/python/er2_runner.py
 
 format: ## Reformat the runner, the tools and the TypeScript
 	$(RUFF) format $(RUNNER) tools/

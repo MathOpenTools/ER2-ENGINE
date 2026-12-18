@@ -1,13 +1,16 @@
 Package: er2addin
 Type: Package
-Title: RStudio Addin to Insert ER2 Code Chunks
-Version: 0.1.0
+Title: Run and Insert ER2 Code Chunks in RStudio
+Version: 0.2.0
 Authors@R: person("Enrique", "Pérez Herrero",
     email = "energycode.org@gmail.com",
     role = c("aut", "cre", "cph"))
-Description: Adds "Insert ER2 chunk" to the RStudio Addins menu. It writes
-    an ```{er2} chunk for the ER2 Quarto engine at the cursor.
+Description: Adds "Insert ER2 chunk" to the RStudio Addins menu, and a
+    'knitr' engine that runs er2 chunks in one persistent ER2 session, so
+    that Run and Run All in RStudio keep the state from chunk to chunk,
+    as rendering with the ER2 Quarto engine does.
 License: MIT + file LICENSE
 Encoding: UTF-8
-Imports: rstudioapi
+Imports: jsonlite, processx, rstudioapi
+Suggests: knitr
 Config/roxygen2/version: 8.1.2
