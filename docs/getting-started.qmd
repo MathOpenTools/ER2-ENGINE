@@ -25,7 +25,19 @@ bridge, `cypari2`, has no Windows build. Run Quarto and ER2 inside
 
 ## Install the extension
 
-In the directory of your document or project:
+**For every document, in any folder** (Linux and macOS; it checks the
+prerequisites, asks for your password once, and tests the result):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MathOpenTools/ER2-ENGINE/main/install.sh | bash -s -- --global
+```
+
+From a clone, `./install.sh --global` does the same. Then `engine: er2`
+works in any `.qmd`, from the terminal, RStudio, Positron or VS Code, and
+keeps working after Quarto upgrades.
+
+**Into one project**, to carry the engine with it (for a project you
+share), in the directory of your document or project:
 
 ```bash
 quarto add MathOpenTools/ER2-ENGINE
@@ -71,8 +83,25 @@ even though the document says `engine: er2`. There are two fixes:
   project. Folders below that have their own `_quarto.yml` are separate
   projects and need their own copy.
 
-To use ER2 in **any folder with nothing to install per folder**, use ER2's
-Jupyter route instead (below).
+To use ER2 in **any folder with nothing to install per folder**, there are
+two ways:
+
+- ER2's Jupyter route (below), which Quarto supports;
+- the global install, `install.sh --global` (see *Install the extension*
+  above). It copies the engine into Quarto's own
+  `share/extension-subtrees/` folder, whose engines Quarto loads from
+  anywhere (that is how its built-in Julia engine is found), and on Debian
+  and Ubuntu adds an apt hook that copies it back after every Quarto
+  upgrade (elsewhere, run
+  `sudo /usr/local/share/quarto-engines/global-engine.sh restore` after
+  upgrading). The same script, `tools/global-engine.sh`, installs any
+  other engine extension (`install`), shows what is installed
+  (`status`) and undoes it (`remove er2`).
+
+  This uses Quarto internals, not a documented feature: Quarto keeps
+  extensions per project on purpose, for reproducibility. A project's own
+  `_extensions/` still takes part, so a project you share should still
+  carry its copy (`quarto add`).
 
 ## Your first document
 

@@ -17,6 +17,14 @@ All notable changes to this project are documented here. The format follows
   full set-up of ER2's Jupyter route to use ER2 in any folder, from the
   terminal and from RStudio (`QUARTO_PYTHON` in `~/.profile` and
   `~/.Renviron`).
+- `tools/global-engine.sh` (`install`, `remove`, `status`, `restore`):
+  makes an engine extension available to every document, in any folder,
+  by copying it into Quarto's `share/extension-subtrees/`, with an apt hook
+  that puts it back after Quarto upgrades. Relies on Quarto internals.
+- `install.sh --global`: one command, also without cloning
+  (`curl … | bash -s -- --global`), that checks the prerequisites, downloads
+  the engine, installs it for every folder with `tools/global-engine.sh`
+  and renders a test document in an empty folder.
 
 ### Changed
 

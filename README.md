@@ -97,6 +97,20 @@ but nothing tests them; Python
 
 ## Installing
 
+**For every document, in any folder** (Linux and macOS; it checks the
+prerequisites, asks for your password once, and tests the result):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MathOpenTools/ER2-ENGINE/main/install.sh | bash -s -- --global
+```
+
+From a clone, `./install.sh --global` does the same. Then `engine: er2`
+works in any `.qmd`, from the terminal, RStudio, Positron or VS Code, and
+keeps working after Quarto upgrades.
+
+**Into one project**, to carry the engine with it (for a project you
+share):
+
 ```bash
 quarto add MathOpenTools/ER2-ENGINE
 ```
@@ -118,7 +132,10 @@ does not find it, it falls back to Jupyter and stops with "Jupyter is not
 available in this Python installation". To install once for a whole tree
 of folders, put a `_quarto.yml` (`project: type: default`) in its top
 folder and run `quarto add` there. To use ER2 in any folder with nothing
-per folder, use ER2's Jupyter route (`jupyter: er2`); both are explained in
+per folder, use ER2's Jupyter route (`jupyter: er2`), or make the engine
+available to every document with `sudo tools/global-engine.sh install
+_extensions/er2` (Quarto internals, not a documented feature); all are
+explained in
 [Get started](https://mathopentools.github.io/ER2-ENGINE/getting-started.html).
 
 ### RStudio (optional)
