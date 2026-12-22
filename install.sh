@@ -131,8 +131,10 @@ PY
 }
 
 check_extension() {
-  if [ -f "_extensions/er2/er2.js" ] ||
-     [ -f "_extensions/oeistools/er2/er2.js" ]; then
+  # `quarto add` puts it in _extensions/<owner>/er2; a copy by hand,
+  # in _extensions/er2
+  if compgen -G "_extensions/er2/er2.js" >/dev/null ||
+     compgen -G "_extensions/*/er2/er2.js" >/dev/null; then
     ok "the er2 engine is installed in this project"
   else
     warn "the er2 engine is not installed in this project yet"
