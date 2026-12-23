@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
+The engine can be installed for every folder and run from RStudio, and ER2
+0.12.0 is the release it is tested with. Nothing changes in how documents are
+written.
+
 ### Added
 
 - A knitr engine for `{er2}` chunks in the RStudio package `er2addin`

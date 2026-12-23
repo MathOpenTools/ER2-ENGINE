@@ -49,7 +49,7 @@ factor(x^2 - 1), phi(2^61 - 1), 1/3
 | **Install** | `quarto add MathOpenTools/ER2-ENGINE` |
 | **Licence** | MIT |
 
-**Status: 0.3.0** (2026-12-09), for ER2 0.11; what changed is in
+**Status: 0.4.0** (2026-12-23), for ER2 0.12; what changed is in
 [CHANGELOG.md](CHANGELOG.md). See [PLAN.md](PLAN.md) for the milestones
 and the decisions behind the design.
 
@@ -87,7 +87,7 @@ What each release of ER2-ENGINE has been tested with:
 | --- | --- | --- | --- |
 | 0.2.0 (2026-11-30) | 0.9.0 | 3.12–3.14, as ER2 (CI on 3.14) | 1.9 or newer |
 | 0.3.0 (2026-12-09) | 0.11.0, with `er2[sympy]` (CI, Linux and macOS); ER2's `main`, with and without `er2[sympy]` (CI, Linux) | 3.12–3.14 (CI on 3.14) | 1.9 or newer (tested with 1.9.38) |
-| `main` | 0.12.0, the latest on PyPI, with `er2[sympy]` (CI, Linux and macOS); ER2's `main`, with and without `er2[sympy]` (CI, Linux) | 3.13–3.14, as ER2 (CI on 3.14) | 1.9 or newer (tested with 1.9.38) |
+| 0.4.0 (2026-12-23) | 0.12.0, with `er2[sympy]` (CI, Linux and macOS); ER2's `main`, with and without `er2[sympy]` (CI, Linux) | 3.13–3.14, as ER2 (CI on 3.14) | 1.9 or newer (tested with 1.9.38) |
 
 CI tests every commit with the latest ER2 on PyPI and with ER2's `main`
 branch, so the next ER2 release is covered before it is published.
