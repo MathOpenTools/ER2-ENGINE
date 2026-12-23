@@ -20,7 +20,7 @@
 # project can keep pinning its version, and a project meant to be
 # shared should still carry its own copy (quarto add).
 #
-# Usage (as root):
+# Usage (as root, except status):
 #   global-engine.sh install EXT_DIR...   e.g. _extensions/er2
 #   global-engine.sh remove NAME...       e.g. er2
 #   global-engine.sh status
@@ -88,7 +88,8 @@ remove_ext() {
   echo "removed: $n"
 }
 
-[ "$(id -u)" -eq 0 ] || die "run as root (sudo $0 $*)"
+[ "${1:-}" = status ] || [ "$(id -u)" -eq 0 ] ||
+  die "run as root (sudo $0 $*)"
 cmd=${1:-}
 shift || true
 case "$cmd" in
@@ -116,10 +117,11 @@ status)
   for d in "${STORE:?}"/*-engine; do
     [ -d "$d" ] || continue
     n=$(basename "$d")
+    v=$(sed -n 's/^version: *//p' "$d"/_extensions/*/_extension.yml)
     if diff -rq "$d" "$dest/$n" >/dev/null 2>&1; then
-      echo "$n: active"
+      echo "$n $v: active"
     else
-      echo "$n: stored, not active in Quarto (run restore)"
+      echo "$n $v: stored, not active in Quarto (run restore)"
     fi
   done
   if [ -f "$HOOK" ]; then echo "apt hook: $HOOK"; fi

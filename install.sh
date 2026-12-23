@@ -11,6 +11,7 @@
 #                           and, if R is installed, for RStudio too
 #   ./install.sh --rstudio  only the RStudio part of --global (below)
 #   ./install.sh --check    only report what is present or missing
+#   ./install.sh --version  only the versions installed
 #   ./install.sh --no-check install without checking first
 #
 # Without cloning this repo:
@@ -141,6 +142,26 @@ check_extension() {
   fi
 }
 
+# The version in an _extension.yml, or nothing if there is no such file.
+ext_version() { sed -n 's/^version: *//p' "$1" 2>/dev/null; }
+
+# The versions in use: the engine for every folder and the one of the
+# project in the current folder, if any; ER2 and Quarto.
+show_versions() {
+  local share all v f
+  share=$(quarto --paths 2>/dev/null | tail -n 1)
+  all="$share/extension-subtrees/er2-engine/_extensions/er2/_extension.yml"
+  v=$(ext_version "$all")
+  echo "ER2-ENGINE  ${v:-not installed} (every folder)"
+  for f in _extensions/er2/_extension.yml _extensions/*/er2/_extension.yml; do
+    [ -f "$f" ] && echo "ER2-ENGINE  $(ext_version "$f") (this folder)"
+  done
+  v=$("$(er2_python)" -c 'import er2; print(er2.__version__)' 2>/dev/null)
+  echo "ER2         ${v:-not installed}"
+  v=$(quarto --version 2>/dev/null)
+  echo "Quarto      ${v:-not installed}"
+}
+
 # Install for every document, in any folder: the extension from
 # `quarto add`, copied into Quarto's share/extension-subtrees by
 # tools/global-engine.sh (see that script for how and why), then a
@@ -174,7 +195,8 @@ install_global() {
       >/dev/null 2>&1) && out=$(grep -c '>1024<' "$tmp/check/check.html") &&
      [ "$out" -gt 0 ]; then
     echo
-    ok "installed: engine: er2 now works in any folder"
+    ok "installed ER2-ENGINE $(ext_version "$ext/_extension.yml"):" \
+      "engine: er2 now works in any folder"
     echo "  (to undo: sudo /usr/local/share/quarto-engines/global-engine.sh" \
       "remove er2)"
   else
@@ -247,6 +269,11 @@ EOT
     return 1
   fi
 }
+
+if [ "${1:-}" = "--version" ]; then
+  show_versions
+  exit
+fi
 
 echo "ER2-ENGINE — checking prerequisites"
 echo

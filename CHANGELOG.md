@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `install.sh --version` shows the versions installed: the engine for every
+  folder and in the current one, ER2 and Quarto. `install.sh --global` says
+  the version it installs, and `tools/global-engine.sh status` shows the
+  versions and no longer needs root.
+
 ## [0.4.0] - 2026-12-23
 
 The engine can be installed for every folder and run from RStudio, and ER2

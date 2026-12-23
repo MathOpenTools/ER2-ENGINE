@@ -123,6 +123,7 @@ prerequisites first and tells you exactly what is missing:
 ```bash
 ./install.sh            # check, then install into the current project
 ./install.sh --check    # report only, install nothing
+./install.sh --version  # the versions installed
 ```
 
 ### Where Quarto looks for the engine

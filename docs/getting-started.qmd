@@ -47,7 +47,7 @@ quarto add MathOpenTools/ER2-ENGINE
 
 Or clone the repository and run `./install.sh`, which checks the
 prerequisites first and says exactly what is missing (`./install.sh --check`
-only reports).
+only reports). `./install.sh --version` shows the versions installed.
 
 ## Where Quarto looks for the engine
 
